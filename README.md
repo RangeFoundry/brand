@@ -43,7 +43,7 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 
 - Base and accent: surface, ink, muted, danger and focus are the base shared with the sister brands. The RangeFoundry blue is the one accent: [Mantine's built-in `blue`](https://mantine.dev/theming/colors/) (shade 8 light, shade 4 dark), the same `primaryColor` the Ballistics app uses.
 - Links take the text color and stay underlined, also on hover; there is no link color.
-- Contrast: the header of `tokens.css` lists the ratio of each token on `--surface`, of accent text on `--surface-alt` and of on-accent on accent, in both schemes ([WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA).
+- Contrast ([WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA): the header of `tokens.css` lists, for both schemes, the ratios of `--ink`, `--muted`, `--danger`, `--accent`, `--focus` and `--control-line` on `--surface` and of `--on-accent` on `--accent`. For the light scheme only, it also lists accent text (`--accent-hover`) on `--surface-alt`. Other pairs need their own check.
 - Type is Albert Sans (`--font-sans`): display 300, body 400, strong 600. Code keeps the site's monospace stack. `fonts/` holds its Latin subsets from [`@fontsource-variable/albert-sans`](https://www.npmjs.com/package/@fontsource-variable/albert-sans) 5.3.0.
 
 ### Use the tokens in a site
@@ -63,7 +63,7 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 
 ### Change a color
 
-Edit `tokens.css`, raise its version, check the header's ratios and every other pair that uses the changed color against WCAG 2.2 AA (4.5:1 text, 3:1 large text and controls), then update each site.
+Edit `tokens.css` and raise its version. Check every pair that uses the changed color against WCAG 2.2 AA (4.5:1 text, 3:1 large text and controls), recalculate the affected ratios and update them in the file's header, then update each site.
 
 ## License
 
