@@ -41,7 +41,7 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 | `--select` | selection highlight in drawings (amber) |
 | `--warn-text`, `--warn-border`, `--warn-fill` | safety panels only (amber) |
 
-- Base and accent: surface, ink, muted, danger and focus are the base shared with the sister brands. The RangeFoundry blue is the one accent: [Mantine's built-in `blue`](https://mantine.dev/theming/colors/) (shade 8 light, shade 4 dark), the same `primaryColor` the Ballistics app uses.
+- Base and accent: surface, ink, muted, danger and focus are the base shared with the sister brands. The RangeFoundry blue is the one accent: [Mantine's built-in `blue`](https://mantine.dev/theming/colors/) (shade 8 light, shade 4 dark), the same `primaryColor` the Workbench app uses.
 - Links take the text color and stay underlined, also on hover; there is no link color.
 - Contrast ([WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA): the header of `tokens.css` lists, for both schemes, the ratios of `--ink`, `--muted`, `--danger`, `--accent`, `--focus` and `--control-line` on `--surface` and of `--on-accent` on `--accent`. For the light scheme only, it also lists accent text (`--accent-hover`) on `--surface-alt`. Other pairs need their own check.
 - Type is Albert Sans (`--font-sans`): display 300, body 400, strong 600. Code keeps the site's monospace stack. `fonts/` holds its Latin subsets from [`@fontsource-variable/albert-sans`](https://www.npmjs.com/package/@fontsource-variable/albert-sans) 5.3.0.
@@ -51,7 +51,7 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 - Copy, do not link: copy `tokens.css` and `fonts/` into the site, with `fonts/` next to the stylesheet that holds the tokens, and note the version from the file's first comment. A site that loads either from another origin breaks when it changes.
 - The scheme follows the system through `color-scheme: light dark` and `light-dark()`. A site toggle sets `color-scheme` on the root element; MkDocs Material's `data-md-color-scheme` does so through the rules at the end of `tokens.css`.
 - MkDocs Material sites (AutoLever, Feeder): paste `tokens.css` as the first rules of `extra.css` and map Material's `--md-*` variables to it.
-- Mantine apps (Ballistics): keep `primaryColor: 'blue'`; take the neutrals and the font from `tokens.css` as CSS variables.
+- Mantine apps (Workbench): keep `primaryColor: 'blue'`; take the neutrals and the font from `tokens.css` as CSS variables.
 
 ### Move a site from version 1 to version 2
 
