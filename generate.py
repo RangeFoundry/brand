@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Builds the RangeFoundry, AutoLever, Workbench and BuildGuide marks.
+"""Builds the RangeFoundry, AutoLever, Workbench, BuildGuide and Feeder marks.
 
 Needs python3 with fontTools (pip install fonttools), the Fira Sans font (fontconfig), rsvg-convert and ImageMagick 7.
-Usage: python3 generate.py            writes rangefoundry/, autolever/, workbench/, buildguide/
+Usage: python3 generate.py            writes rangefoundry/, autolever/, workbench/, buildguide/, feeder/
        python3 generate.py tooth      variant with the gap cut through the end teeth, written to .build/variant-tooth/
 """
 import math, pathlib, subprocess, sys
 STYLE = sys.argv[1] if len(sys.argv) > 1 else "ring"
 HERE = pathlib.Path(__file__).resolve().parent
 BUILD = HERE / ".build"; BUILD.mkdir(exist_ok=True)
-DEST = {n: HERE / n for n in ("rangefoundry", "autolever", "workbench", "buildguide")}
+DEST = {n: HERE / n for n in ("rangefoundry", "autolever", "workbench", "buildguide", "feeder")}
 if STYLE != "ring":
     DEST = {k: BUILD / f"variant-{STYLE}" / k for k in DEST}
 
@@ -68,8 +68,16 @@ def page(col):
     x0, y0, x1, y1 = CX - w, CY - h, CX + w, CY + h
     return (f'<path d="M{x0:.2f} {y0:.2f}H{x1-f:.2f}L{x1:.2f} {y0+f:.2f}V{y1:.2f}H{x0:.2f}ZM{x1-f:.2f} {y0:.2f}V{y0+f:.2f}H{x1:.2f}" fill="none" stroke="{col}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>\n'
             f'<path d="M{CX-11:.2f} {CY-4:.2f}H{CX+11:.2f}M{CX-11:.2f} {CY+12:.2f}H{CX+11:.2f}" fill="none" stroke="{col}" stroke-width="9" stroke-linecap="round"/>')
+# Feeder: hub, five cases on a circle and one leaving through the gap (from the hand-made Feeder mark)
+FEEDER_CASES = "M169.79 629.75a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM151.13 654.51a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM120.36 650.73a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM108.25 622.19a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM126.91 597.43a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z"
+FEEDER_OUT = "M179.55 566.87a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM187.05 566.87a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z"
+def cases(col):
+    return (f'<circle cx="{CX}" cy="{CY}" r="7.5"/>\n'
+            f'<path d="{FEEDER_CASES}" fill="none" stroke="{col}" stroke-width="7.5"/>\n'
+            f'<path fill-rule="evenodd" d="{FEEDER_OUT}"/>')
 def mark(name, col):
     if name == "rangefoundry": return cog(col) + "\n" + case_head()
+    if name == "feeder": return cog(col) + "\n" + cases(col)
     if name == "autolever": return cog(col) + "\n" + lever(col)
     if name == "buildguide": return cog(col) + "\n" + page(col)
     return cog(col) + "\n" + curve(col)
@@ -99,7 +107,7 @@ def text_path(text, weight, size, x, y):
         px += hm[g][0] * sc
     return " ".join(d), px - x
 ORG = "rangefoundry"
-WORDS = {ORG: ("Range", "Foundry"), "autolever": ("Auto", "Lever"), "workbench": ("Work", "bench"), "buildguide": ("Build", "Guide")}   # first word bold, the rest regular
+WORDS = {ORG: ("Range", "Foundry"), "autolever": ("Auto", "Lever"), "workbench": ("Work", "bench"), "buildguide": ("Build", "Guide"), "feeder": ("Feeder",)}   # first word bold, the rest regular
 def lines(name):  # (words, size, baseline) per text line; project marks carry the org name small above
     return [(WORDS[name], 43, 78)] if name == ORG else [(WORDS[ORG], 20, 52), (WORDS[name], 43, 100)]
 def label(name): return " ".join("".join(w) for w, *_ in lines(name))
