@@ -46,6 +46,8 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 - Contrast ([WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA): the header of `tokens.css` lists, for both schemes, the ratios of `--ink`, `--muted`, `--danger`, `--accent`, `--focus` and `--control-line` on `--surface` and of `--on-accent` on `--accent`. For the light scheme only, it also lists accent text (`--accent-hover`) on `--surface-alt`. Other pairs need their own check.
 - Type is Albert Sans (`--font-sans`): display 300, body 400, strong 600. Code keeps the site's monospace stack. `fonts/` holds its Latin subsets from [`@fontsource-variable/albert-sans`](https://www.npmjs.com/package/@fontsource-variable/albert-sans) 5.3.0.
 
+[`tokens/`](tokens/) holds the Workbench design token source in the [Design Tokens Format](https://www.designtokens.org/). Its font (Inter Variable) and most of its neutrals differ from `tokens.css`. `resolver.json` combines `base`, the `light` and `dark` schemes and the `fine` and `coarse` pointer sizes.
+
 ### Use the tokens in a site
 
 - Copy, do not link: copy `tokens.css` and `fonts/` into the site, with `fonts/` next to the stylesheet that holds the tokens, and note the version from the file's first comment. A site that loads either from another origin breaks when it changes.
