@@ -46,14 +46,14 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 - Contrast ([WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA): the header of `tokens.css` lists, for both schemes, the ratios of `--ink`, `--muted`, `--danger`, `--accent`, `--focus` and `--control-line` on `--surface` and of `--on-accent` on `--accent`. For the light scheme only, it also lists accent text (`--accent-hover`) on `--surface-alt`. Other pairs need their own check.
 - Type is Albert Sans (`--font-sans`): display 300, body 400, strong 600. Code keeps the site's monospace stack. `fonts/` holds its Latin subsets from [`@fontsource-variable/albert-sans`](https://www.npmjs.com/package/@fontsource-variable/albert-sans) 5.3.0.
 
-[`tokens/`](tokens/) holds the Workbench design token source in the [Design Tokens Format](https://www.designtokens.org/). Its font (Inter Variable) and most of its neutrals differ from `tokens.css`. `resolver.json` combines `base`, the `light` and `dark` schemes and the `fine` and `coarse` pointer sizes.
+[`tokens/`](tokens/) holds the Workbench design token source in the [Design Tokens Format](https://www.designtokens.org/). It carries the colors of `tokens.css` under the same names, OKLCH colors as `oklch` with a hex fallback. Its `font.family.ui` is `--font-sans`. It adds radii, spacing, type sizes and pointer sizes. `resolver.json` combines `base`, the `light` and `dark` schemes and the `fine` and `coarse` pointer sizes.
 
 ### Use the tokens in a site
 
 - Copy, do not link: copy `tokens.css` and `fonts/` into the site, with `fonts/` next to the stylesheet that holds the tokens, and note the version from the file's first comment. A site that loads either from another origin breaks when it changes.
 - The scheme follows the system through `color-scheme: light dark` and `light-dark()`. A site toggle sets `color-scheme` on the root element; MkDocs Material's `data-md-color-scheme` does so through the rules at the end of `tokens.css`.
 - MkDocs Material sites (AutoLever, Feeder): paste `tokens.css` as the first rules of `extra.css` and map Material's `--md-*` variables to it.
-- Mantine apps (Workbench): keep `primaryColor: 'blue'`; take the neutrals and the font from `tokens.css` as CSS variables.
+- Mantine apps (Workbench): keep `primaryColor: 'blue'`; take the neutrals and the font family from `tokens/`. Copy `fonts/` and the `@font-face` rules of `tokens.css`, which name the family "Albert Sans".
 
 ### Move a site from version 1 to version 2
 
@@ -65,7 +65,7 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 
 ### Change a color
 
-Edit `tokens.css` and raise its version. Check every pair that uses the changed color against WCAG 2.2 AA (4.5:1 text, 3:1 large text and controls), recalculate the affected ratios and update them in the file's header, then update each site.
+Edit `tokens.css` and raise its version. Set the same value on its token in `tokens/` (`light`, `dark`, or `base` for `--select`) and recompute its `hex` fallback. Check every pair that uses the changed color against WCAG 2.2 AA (4.5:1 text, 3:1 large text and controls), recalculate the affected ratios and update them in the file's header, then update each site.
 
 ## License
 
