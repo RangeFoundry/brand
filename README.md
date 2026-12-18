@@ -1,6 +1,6 @@
 # RangeFoundry brand
 
-Logos, wordmarks, colors and type of RangeFoundry and its projects, with the script that generates the logos. Sites install them as the npm package `@rangefoundry/brand` at an exact version; each release publishes that version to npm with provenance (`.github/workflows/release.yml`).
+Logos, wordmarks, colors and type of RangeFoundry and its projects, with the script that generates the logos. Sites install them as the npm package `@rangefoundry/brand` at an exact version; each release publishes that version to npm with provenance (`.github/workflows/release.yml`). The owner publishes the package's first version by hand, from a clone of its release tag: `npm publish --access public --provenance=false`, since provenance comes only from CI. Until then the job skips the package with a warning.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="rangefoundry/rangefoundry-dark.svg">
