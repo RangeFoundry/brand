@@ -1,0 +1,30 @@
+{
+  "name": "@rangefoundry/brand",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The RangeFoundry palette, design token source, logos and Albert Sans font files, installed from a release tag.",
+  "license": "MIT AND OFL-1.1 AND LicenseRef-Brand",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RangeFoundry/brand.git"
+  },
+  "files": [
+    "tokens.css",
+    "tokens/",
+    "fonts/",
+    "rangefoundry/",
+    "autolever/",
+    "workbench/",
+    "feeder/",
+    "LICENSES/"
+  ],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tokens/*": "./tokens/*",
+    "./fonts/*": "./fonts/*",
+    "./rangefoundry/*": "./rangefoundry/*",
+    "./autolever/*": "./autolever/*",
+    "./workbench/*": "./workbench/*",
+    "./feeder/*": "./feeder/*"
+  }
+}
