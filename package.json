@@ -1,8 +1,9 @@
 {
   "name": "@rangefoundry/brand",
   "version": "2.1.0",
-  "description": "The RangeFoundry palette, design token source, logos and Albert Sans font files.",
+  "description": "The RangeFoundry palette and sizes as CSS variables and typed constants, their design token source, the Docusaurus and BuildGuide mappings, logos and Albert Sans font files.",
   "license": "MIT AND OFL-1.1 AND LicenseRef-Brand",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/RangeFoundry/brand.git"
@@ -12,7 +13,9 @@
     "provenance": true
   },
   "files": [
-    "tokens.css",
+    "index.js",
+    "index.d.ts",
+    "css/",
     "tokens/",
     "fonts/",
     "rangefoundry/",
@@ -22,12 +25,27 @@
     "LICENSES/"
   ],
   "exports": {
-    "./tokens.css": "./tokens.css",
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./tokens.css": "./css/tokens.css",
+    "./fonts.css": "./css/fonts.css",
+    "./docusaurus.css": "./css/docusaurus.css",
+    "./buildguide.css": "./css/buildguide.css",
     "./tokens/*": "./tokens/*",
     "./fonts/*": "./fonts/*",
     "./rangefoundry/*": "./rangefoundry/*",
     "./autolever/*": "./autolever/*",
     "./workbench/*": "./workbench/*",
     "./feeder/*": "./feeder/*"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@terrazzo/parser": "2.11.0",
+    "@terrazzo/plugin-css": "2.11.0"
   }
 }

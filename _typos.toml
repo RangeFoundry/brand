@@ -1,0 +1,10 @@
+[default]
+# "PNGs" is the plural of PNG, not a misspelled word.
+extend-ignore-re = ["PNGs"]
+
+[default.extend-words]
+axe = "axe" # the accessibility engine
+
+[files]
+# release-please generates CHANGELOG.md, and its commit hashes are not words.
+extend-exclude = ["CHANGELOG.md"]
