@@ -1,6 +1,6 @@
 {
   "name": "@rangefoundry/brand",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "The RangeFoundry palette, design token source, logos and Albert Sans font files, installed from a release tag.",
   "license": "MIT AND OFL-1.1 AND LicenseRef-Brand",
