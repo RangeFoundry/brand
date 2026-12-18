@@ -1,4 +1,4 @@
-/* RangeFoundry palette, version 2. Copy this file and fonts/ into a site, keep fonts/ next to the copy and the version in its comment; do not load either from another origin.
+/* RangeFoundry palette, version 2. Sites install it from a release tag as @rangefoundry/brand and serve it with fonts/ from their own origin.
    Shared base (surface, ink, muted, danger, focus) with the RangeFoundry blue as the one accent (Mantine blue.8 light, blue.4 dark), amber only for safety and selection.
    The scheme follows the system (color-scheme: light dark); a site toggle sets color-scheme on the root, MkDocs Material's palette attribute does so below.
    Contrast on --surface, light and dark (WCAG 2.2: 4.5:1 text, 3:1 large text and controls): ink 16.2 and 16.4, muted 6.8 and 9.2, danger 6.0 and 8.8,

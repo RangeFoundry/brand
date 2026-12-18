@@ -1,6 +1,6 @@
 # RangeFoundry brand
 
-Logos, wordmarks, colors and type of RangeFoundry and its projects, with the script that generates the logos. A site copies `tokens.css` and `fonts/` from here.
+Logos, wordmarks, colors and type of RangeFoundry and its projects, with the script that generates the logos. Sites install them as the package `@rangefoundry/brand`, pinned to a release tag.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="rangefoundry/rangefoundry-dark.svg">
@@ -50,16 +50,21 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 
 ### Use the tokens in a site
 
-- Copy, do not link: copy `tokens.css` and `fonts/` into the site, with `fonts/` next to the stylesheet that holds the tokens, and note the version from the file's first comment. A site that loads either from another origin breaks when it changes.
+- Install the package from a release tag, with npm or pnpm alike:
+
+  ```sh
+  npm install --save-exact github:RangeFoundry/brand#v<version>
+  ```
+
+  It exports `tokens.css`, `tokens/*`, `fonts/*` and each logo folder, as in `@rangefoundry/brand/workbench/workbench-light.svg`. `tokens.css` loads `fonts/` by relative path, so a bundler serves both from the site's own origin. A newer palette reaches a site when it moves to a later tag.
 - The scheme follows the system through `color-scheme: light dark` and `light-dark()`. A site toggle sets `color-scheme` on the root element; MkDocs Material's `data-md-color-scheme` does so through the rules at the end of `tokens.css`.
-- MkDocs Material sites (AutoLever, Feeder): paste `tokens.css` as the first rules of `extra.css` and map Material's `--md-*` variables to it.
-- Mantine apps (Workbench): keep `primaryColor: 'blue'`; take the neutrals and the font family from `tokens/`. Copy `fonts/` and the `@font-face` rules of `tokens.css`, which name the family "Albert Sans".
+- Mantine apps (Workbench): keep `primaryColor: 'blue'`; take the neutrals and the font family from `@rangefoundry/brand/tokens/*`, and the `@font-face` rules for "Albert Sans" from `@rangefoundry/brand/tokens.css`.
 
 ### Move a site from version 1 to version 2
 
 - `--page` is gone: the page background is `--surface`. Cards and panels move from `--surface` to `--surface-alt`, which holds one panel step.
 - `--link` is gone: links use the text color (`--ink`), underlined.
-- New: `--danger`, `--focus` and `--font-sans` with the `@font-face` rules for Albert Sans; copy `fonts/` with the file.
+- New: `--danger`, `--focus` and `--font-sans` with the `@font-face` rules for Albert Sans, which load `fonts/`.
 - New values for surface, surface-alt, ink, muted, line, control-line and the dark on-accent. The blue accent and amber keep their values.
 - The dark scheme follows the system setting, not only MkDocs Material's `slate` scheme.
 
