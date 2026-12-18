@@ -58,6 +58,7 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 
   It exports `tokens.css`, `tokens/*`, `fonts/*` and each logo folder, as in `@rangefoundry/brand/workbench/workbench-light.svg`. `tokens.css` loads `fonts/` by relative path, so a bundler serves both from the site's own origin. A newer palette reaches a site when it moves to a later tag.
 - The scheme follows the system through `color-scheme: light dark` and `light-dark()`. A site toggle sets `color-scheme` on the root element; MkDocs Material's `data-md-color-scheme` does so through the rules at the end of `tokens.css`.
+- Product sites: the AutoLever and Feeder sites keep palettes of their own, in `autolever/autolever-theme.css` and `feeder/feeder-theme.css`. Each defines its tokens for `data-theme="light"` and `"dark"`, as Docusaurus sets them, with the light tokens first. A site imports its theme in place of `tokens.css`.
 - Mantine apps (Workbench): keep `primaryColor: 'blue'`; take the neutrals and the font family from `@rangefoundry/brand/tokens/*`, and the `@font-face` rules for "Albert Sans" from `@rangefoundry/brand/tokens.css`.
 
 ### Move a site from version 1 to version 2
@@ -78,6 +79,6 @@ The repository follows the [REUSE](https://reuse.software/) specification: `REUS
 
 | Files | License |
 |---|---|
-| Tokens, examples and docs | MIT |
+| Tokens, the product themes (`*-theme.css`), examples and docs | MIT |
 | Names and logos: the artwork in `rangefoundry/`, `autolever/`, `workbench/` and `feeder/`, and `generate.py`, which embeds the logo geometry | no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project |
 | The Albert Sans fonts in `fonts/` | SIL Open Font License 1.1 (`fonts/OFL.txt`) |

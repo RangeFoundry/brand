@@ -18,6 +18,12 @@ path = ["rangefoundry/**", "autolever/**", "workbench/**", "feeder/**"]
 SPDX-FileCopyrightText = "2026 the RangeFoundry contributors"
 SPDX-License-Identifier = "LicenseRef-Brand"
 
+# The product site themes are colors, not artwork.
+[[annotations]]
+path = ["autolever/*-theme.css", "feeder/*-theme.css"]
+SPDX-FileCopyrightText = "2026 the RangeFoundry contributors"
+SPDX-License-Identifier = "MIT"
+
 # The logo generator embeds the logo geometry, so it is part of the artwork.
 [[annotations]]
 path = "generate.py"

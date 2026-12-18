@@ -1,0 +1,64 @@
+/* AutoLever theme, version 1: navy with an orange accent, and amber for safety only.
+   The colors of the AutoLever site, for a light and a dark scheme. Docusaurus sets data-theme on <html>.
+   The light tokens are the first rule, so a site's tools can read them. */
+:root,
+[data-theme="light"] {
+  --page: #ffffff;
+  --surface: #f4f6fa;
+  --surface-alt: #e9edf4;
+  --ink: #16233a;
+  --muted: #53627a;
+  --accent: #a33d00;
+  --accent-hover: #7f2f00;
+  --on-accent: #ffffff;
+  --link: #0b5cad;
+  --link-hover: #16233a;
+  --header-bg: #ffffff;
+  --header-ink: #16233a;
+  --line: #d5dce8;
+  --control-line: #6a7a94;
+  --warn-text: #7a4f00;
+  --warn-border: #e0b84a;
+  --warn-fill: #fff6db;
+  --warn-body: #16233a;
+}
+
+[data-theme="dark"] {
+  --page: #0d1522;
+  --surface: #121d2e;
+  --surface-alt: #172438;
+  --ink: #e9eff8;
+  --muted: #a2b2c9;
+  --accent: #ff7a2f;
+  --accent-hover: #ff9657;
+  --on-accent: #0d1522;
+  --link: #7cc0ff;
+  --link-hover: #b5dbff;
+  --header-bg: #0d1522;
+  --header-ink: #e9eff8;
+  --line: #263650;
+  --control-line: #6a82aa;
+  --warn-text: #f5c518;
+  --warn-border: #6b5a12;
+  --warn-fill: #1a1a12;
+  --warn-body: #e1e6ee;
+}
+
+/* Always the light tokens on paper, also when the dark scheme is active on screen */
+@media print {
+  [data-theme="dark"] {
+    --page: #ffffff;
+    --surface: #f4f6fa;
+    --surface-alt: #e9edf4;
+    --ink: #16233a;
+    --muted: #53627a;
+    --accent: #a33d00;
+    --link: #0b5cad;
+    --line: #d5dce8;
+    --control-line: #6a7a94;
+    --warn-text: #7a4f00;
+    --warn-border: #e0b84a;
+    --warn-fill: #fff6db;
+    --warn-body: #16233a;
+  }
+}
