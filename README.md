@@ -1,6 +1,6 @@
 # RangeFoundry brand
 
-Logos, wordmarks, colors and type of RangeFoundry and its projects, with the script that generates the logos. Sites install them as the package `@rangefoundry/brand`, pinned to a release tag.
+Logos, wordmarks, colors and type of RangeFoundry and its projects, with the script that generates the logos. Sites install them as the npm package `@rangefoundry/brand` at an exact version; each release publishes that version to npm with provenance (`.github/workflows/release.yml`).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="rangefoundry/rangefoundry-dark.svg">
@@ -50,13 +50,13 @@ To change a mark, edit `generate.py` and run `python3 generate.py` in the dev co
 
 ### Use the tokens in a site
 
-- Install the package from a release tag, with npm or pnpm alike:
+- Install the package from npm at an exact version, with npm or pnpm alike:
 
   ```sh
-  npm install --save-exact github:RangeFoundry/brand#v<version>
+  npm install --save-exact @rangefoundry/brand@<version>
   ```
 
-  It exports `tokens.css`, `tokens/*`, `fonts/*` and each logo folder, as in `@rangefoundry/brand/workbench/workbench-light.svg`. `tokens.css` loads `fonts/` by relative path, so a bundler serves both from the site's own origin. A newer palette reaches a site when it moves to a later tag.
+  It exports `tokens.css`, `tokens/*`, `fonts/*` and each logo folder, as in `@rangefoundry/brand/workbench/workbench-light.svg`. `tokens.css` loads `fonts/` by relative path, so a bundler serves both from the site's own origin. A newer palette reaches a site when it moves to a later version.
 - The scheme follows the system through `color-scheme: light dark` and `light-dark()`. A site toggle sets `color-scheme` on the root element; MkDocs Material's `data-md-color-scheme` does so through the rules at the end of `tokens.css`.
 - Product sites: the AutoLever and Feeder sites keep palettes of their own, in `autolever/autolever-theme.css` and `feeder/feeder-theme.css`. Each defines its tokens for `data-theme="light"` and `"dark"`, as Docusaurus sets them, with the light tokens first. A site imports its theme in place of `tokens.css`.
 - Mantine apps (Workbench): keep `primaryColor: 'blue'`; take the neutrals and the font family from `@rangefoundry/brand/tokens/*`, and the `@font-face` rules for "Albert Sans" from `@rangefoundry/brand/tokens.css`.
