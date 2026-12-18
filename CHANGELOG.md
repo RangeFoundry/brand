@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.0](https://github.com/RangeFoundry/brand/compare/v2.1.0...v3.0.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* tokens.css is generated from tokens/ and moves to css/tokens.css (the export @rangefoundry/brand/tokens.css stays). --font-sans is renamed --font-family-ui. The @font-face rules of Albert Sans move to fonts.css. The dark scheme applies on data-mantine-color-scheme="dark" or data-theme="dark", else on the system setting, instead of light-dark(); MkDocs Material's data-md-color-scheme no longer switches it.
+
+### Features
+
+* generate the tokens as CSS and typed constants, with the Docusaurus and BuildGuide mappings ([4864483](https://github.com/RangeFoundry/brand/commit/4864483c70d73435b853e3a77c4ef81d3da3923a))
+* publish @rangefoundry/brand to npm with provenance ([#20](https://github.com/RangeFoundry/brand/issues/20)) ([cd7973b](https://github.com/RangeFoundry/brand/commit/cd7973ba1e754689d018d9bc60666a283909a3a3))
+
 ## [2.1.0](https://github.com/RangeFoundry/brand/compare/v2.0.0...v2.1.0) (2026-12-18)
 
 
