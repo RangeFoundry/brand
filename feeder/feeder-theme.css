@@ -1,0 +1,25 @@
+/* Feeder theme, version 1: a warm palette with a brass accent and slate for labels and control edges.
+   The colors of the Feeder site, for a light and a dark scheme. Docusaurus sets data-theme on <html>.
+   The light tokens are the first rule, so a site's tools can read them. */
+:root,
+[data-theme="light"] {
+  --page: #f2eee6;
+  --surface: #e8e2d6;
+  --line: #c9c0af; /* about 1.5:1: separators only, never text or a control border */
+  --ink: #1e1b17;
+  --muted: #524b40;
+  --accent: #7c5a10;
+  --accent-ink: #fff8e6;
+  --accent-2: #3b5368;
+}
+
+[data-theme="dark"] {
+  --page: #1a1815;
+  --surface: #23201c;
+  --line: #3b362f;
+  --ink: #eee8dc;
+  --muted: #b5ada0;
+  --accent: #d2a64a;
+  --accent-ink: #1a1815;
+  --accent-2: #93a9bf;
+}
