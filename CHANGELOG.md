@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.0](https://github.com/RangeFoundry/brand/compare/v3.0.0...v3.1.0) (2026-12-21)
+
+
+### Features
+
+* add the Shotbook mark, the cog with a shot group on a target ([#27](https://github.com/RangeFoundry/brand/issues/27)) ([1fc3aa5](https://github.com/RangeFoundry/brand/commit/1fc3aa536b4124352e67ec77585ea08907de26aa))
+
 ## [3.0.0](https://github.com/RangeFoundry/brand/compare/v2.1.0...v3.0.0) (2026-12-18)
 
 
