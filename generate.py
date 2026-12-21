@@ -69,7 +69,7 @@ def cases(col):
     return (f'<circle cx="{CX}" cy="{CY}" r="7.5"/>\n'
             f'<path d="{FEEDER_CASES}" fill="none" stroke="{col}" stroke-width="7.5"/>\n'
             f'<path fill-rule="evenodd" d="{FEEDER_OUT}"/>')
-# Shotbook: a target, ring and bullseye, with a group of four shots high and right; each shot cuts a gap in the target beneath it
+# Shotbook: a target, ring and bullseye, with a group of four shots high and right; the gaps mask keeps 4 units of background around each shot where it meets the ring
 SHOTS = [(CX + 21 + dx, CY - 21 + dy) for dx, dy in ((-8, -6), (7, -9), (9, 6), (-4, 8))]
 def group(col):
     gaps = "".join(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="10"/>' for x, y in SHOTS)
