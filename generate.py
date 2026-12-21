@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Builds the RangeFoundry, AutoLever, Workbench and Feeder marks.
+"""Builds the RangeFoundry, AutoLever, Workbench, Feeder and Shotbook marks.
 
 Needs python3 with fontTools (pip install fonttools), the Fira Sans font (fontconfig), rsvg-convert and ImageMagick 7.
-Usage: python3 generate.py            writes rangefoundry/, autolever/, workbench/, feeder/
+Usage: python3 generate.py            writes rangefoundry/, autolever/, workbench/, feeder/, shotbook/
        python3 generate.py tooth      variant with the gap cut through the end teeth, written to .build/variant-tooth/
 """
 import math, pathlib, subprocess, sys
 STYLE = sys.argv[1] if len(sys.argv) > 1 else "ring"
 HERE = pathlib.Path(__file__).resolve().parent
 BUILD = HERE / ".build"; BUILD.mkdir(exist_ok=True)
-DEST = {n: HERE / n for n in ("rangefoundry", "autolever", "workbench", "feeder")}
+DEST = {n: HERE / n for n in ("rangefoundry", "autolever", "workbench", "feeder", "shotbook")}
 if STYLE != "ring":
     DEST = {k: BUILD / f"variant-{STYLE}" / k for k in DEST}
 
@@ -69,10 +69,18 @@ def cases(col):
     return (f'<circle cx="{CX}" cy="{CY}" r="7.5"/>\n'
             f'<path d="{FEEDER_CASES}" fill="none" stroke="{col}" stroke-width="7.5"/>\n'
             f'<path fill-rule="evenodd" d="{FEEDER_OUT}"/>')
+# Shotbook: a target, ring and bullseye, with a group of four shots high and right; each shot cuts a gap in the target beneath it
+SHOTS = [(CX + 21 + dx, CY - 21 + dy) for dx, dy in ((-8, -6), (7, -9), (9, 6), (-4, 8))]
+def group(col):
+    gaps = "".join(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="10"/>' for x, y in SHOTS)
+    return (f'<mask id="shotbook-gaps"><rect x="{CX-R_IN}" y="{CY-R_IN}" width="{2*R_IN}" height="{2*R_IN}" fill="#fff"/><g fill="#000">{gaps}</g></mask>\n'
+            f'<g mask="url(#shotbook-gaps)"><circle cx="{CX}" cy="{CY}" r="40" fill="none" stroke="{col}" stroke-width="8"/><circle cx="{CX}" cy="{CY}" r="11"/></g>\n'
+            + "".join(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="6"/>' for x, y in SHOTS))
 def mark(name, col):
     if name == "rangefoundry": return cog(col) + "\n" + case_head()
     if name == "feeder": return cog(col) + "\n" + cases(col)
     if name == "autolever": return cog(col) + "\n" + lever(col)
+    if name == "shotbook": return cog(col) + "\n" + group(col)
     return cog(col) + "\n" + curve(col)
 E = 212.3                                     # icon square: the same for all marks, cog centred
 def icon(name, col="#000"):
@@ -100,7 +108,7 @@ def text_path(text, weight, size, x, y):
         px += hm[g][0] * sc
     return " ".join(d), px - x
 ORG = "rangefoundry"
-WORDS = {ORG: ("Range", "Foundry"), "autolever": ("Auto", "Lever"), "workbench": ("Work", "bench"), "feeder": ("Feeder",)}   # first word bold, the rest regular
+WORDS = {ORG: ("Range", "Foundry"), "autolever": ("Auto", "Lever"), "workbench": ("Work", "bench"), "feeder": ("Feeder",), "shotbook": ("Shot", "book")}   # first word bold, the rest regular
 def lines(name):  # (words, size, baseline) per text line; project marks carry the org name small above
     return [(WORDS[name], 43, 78)] if name == ORG else [(WORDS[ORG], 20, 52), (WORDS[name], 43, 100)]
 def label(name): return " ".join("".join(w) for w, *_ in lines(name))

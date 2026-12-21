@@ -22,6 +22,7 @@
     "autolever/",
     "workbench/",
     "feeder/",
+    "shotbook/",
     "LICENSES/"
   ],
   "exports": {
@@ -38,7 +39,8 @@
     "./rangefoundry/*": "./rangefoundry/*",
     "./autolever/*": "./autolever/*",
     "./workbench/*": "./workbench/*",
-    "./feeder/*": "./feeder/*"
+    "./feeder/*": "./feeder/*",
+    "./shotbook/*": "./shotbook/*"
   },
   "scripts": {
     "generate": "node scripts/generate.ts",

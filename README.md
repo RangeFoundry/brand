@@ -15,6 +15,7 @@ Logos, wordmarks, colors, sizes and type of RangeFoundry and its projects, with 
 | <img src="autolever/autolever-icon-1024.png" width="48" alt=""> | `autolever/` | cog with a lever |
 | <img src="workbench/workbench-icon-1024.png" width="48" alt=""> | `workbench/` | cog with a pressure curve |
 | <img src="feeder/feeder-icon-1024.png" width="48" alt=""> | `feeder/` | cog with cases |
+| <img src="shotbook/shotbook-icon-1024.png" width="48" alt=""> | `shotbook/` | cog with a shot group on a target |
 
 Each folder holds the icon (`-icon.svg`, `-icon-1024.png`) and the wordmark for light and dark backgrounds (`-light.svg`, `-dark.svg`, and 1280 x 640 PNGs; the dark one is the GitHub social preview). Project wordmarks carry "RangeFoundry" small above the project name.
 
@@ -88,5 +89,5 @@ The repository follows the [REUSE](https://reuse.software/) specification: `REUS
 | Files | License |
 |---|---|
 | Tokens, the product themes (`*-theme.css`), examples and docs | MIT |
-| Names and logos: the artwork in `rangefoundry/`, `autolever/`, `workbench/` and `feeder/`, and `generate.py`, which embeds the logo geometry | no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project |
+| Names and logos: the artwork in `rangefoundry/`, `autolever/`, `workbench/`, `feeder/` and `shotbook/`, and `generate.py`, which embeds the logo geometry | no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project |
 | The Albert Sans fonts in `fonts/` | SIL Open Font License 1.1 (`fonts/OFL.txt`) |
