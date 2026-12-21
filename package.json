@@ -1,6 +1,6 @@
 {
   "name": "@rangefoundry/brand",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "The RangeFoundry palette and sizes as CSS variables and typed constants, their design token source, the Docusaurus and BuildGuide mappings, logos and Albert Sans font files.",
   "license": "MIT AND OFL-1.1 AND LicenseRef-Brand",
   "type": "module",
