@@ -1,7 +1,7 @@
 name: CI
 
-# From templates/ci.yml of LandinHaus/workflows, with the job `tokens`: the generated token files match tokens/
-# and pass the contrast lint.
+# From templates/ci.yml of LandinHaus/workflows, with the job `tokens`: every file has its license (REUSE), and the
+# generated token files match tokens/ and pass the contrast lint.
 on:
   # CodeQL only: the merge queue has tested the merged tree.
   push:
@@ -40,6 +40,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The image, not an action: the repository allows no third-party reuse action. Tag 6.3.0.
+      - run: docker run --rm -v "$PWD:/data:ro" docker.io/fsfe/reuse@sha256:2748d04c2adeb747c9a44831bc99a9cbfd7bf7ff6fc371a4b63204944e3e47b6 lint
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24

@@ -19,7 +19,7 @@ Logos, wordmarks, colors, sizes and type of RangeFoundry and its projects, with 
 
 Each folder holds the icon (`-icon.svg`, `-icon-1024.png`) and the wordmark for light and dark backgrounds (`-light.svg`, `-dark.svg`, and 1280 x 640 PNGs; the dark one is the GitHub social preview). Project wordmarks carry "RangeFoundry" small above the project name.
 
-To change a mark, edit `generate.py` and run `python3 generate.py` in the dev container (`.devcontainer/`), which pins the font and render tools so the PNGs come out byte-identical. Commit the generated files with the script change.
+To change a mark, edit `generate.py` and run `python3 generate.py` in the dev container (`.devcontainer/`), which pins the font and render tools so the PNGs come out byte-identical. The dev container needs [Podman](https://podman.io/): Docker rejects its `--userns=keep-id`. Commit the generated files with the script change.
 
 ## Colors and type
 
@@ -57,7 +57,7 @@ Beside them, by hand:
 - Base and accent: surface, ink, muted, danger and focus are the base shared with the sister brands. The RangeFoundry blue is the one accent: [Mantine's built-in `blue`](https://mantine.dev/theming/colors/) (shade 8 light, shade 4 dark), the same `primaryColor` the Workbench app uses.
 - Links take the text color and stay underlined, also on hover; there is no link color.
 - Contrast ([WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA): the generator lints every pair a page draws in both schemes and fails below 4.5:1 for text and 3:1 for control edges, the focus ring and the accent fill.
-- Type is Albert Sans (`--font-family-ui`): display 300, body 400, strong 600. Code keeps the site's monospace stack. `fonts/` holds its Latin subsets from [`@fontsource-variable/albert-sans`](https://www.npmjs.com/package/@fontsource-variable/albert-sans) 5.3.0.
+- Type is Albert Sans (`--font-family-ui`): display 300, body 400, strong 600. Code keeps the site's monospace stack. `fonts/` holds its Latin subsets from [`@fontsource-variable/albert-sans`](https://www.npmjs.com/package/@fontsource-variable/albert-sans) 5.3.1.
 
 ### Use the tokens in a site
 
