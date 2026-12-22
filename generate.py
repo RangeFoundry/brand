@@ -69,13 +69,13 @@ def cases(col):
     return (f'<circle cx="{CX}" cy="{CY}" r="7.5"/>\n'
             f'<path d="{FEEDER_CASES}" fill="none" stroke="{col}" stroke-width="7.5"/>\n'
             f'<path fill-rule="evenodd" d="{FEEDER_OUT}"/>')
-# Shotbook: a target, ring and bullseye, with a group of four shots high and right; the gaps mask keeps 4 units of background around each shot where it meets the ring
-SHOTS = [(CX + 21 + dx, CY - 21 + dy) for dx, dy in ((-8, -6), (7, -9), (9, 6), (-4, 8))]
+# Shotbook: a target, ring and bullseye, with an uneven group of four shots around the bullseye; the gaps mask keeps 4 units of background around each shot where it meets the bullseye
+SHOTS = [(CX + dx, CY + dy) for dx, dy in ((-7, -16), (17, -14), (9, 20), (-20, 10))]
 def group(col):
-    gaps = "".join(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="10"/>' for x, y in SHOTS)
+    gaps = "".join(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="11"/>' for x, y in SHOTS)
     return (f'<mask id="shotbook-gaps"><rect x="{CX-R_IN}" y="{CY-R_IN}" width="{2*R_IN}" height="{2*R_IN}" fill="#fff"/><g fill="#000">{gaps}</g></mask>\n'
             f'<g mask="url(#shotbook-gaps)"><circle cx="{CX}" cy="{CY}" r="40" fill="none" stroke="{col}" stroke-width="8"/><circle cx="{CX}" cy="{CY}" r="11"/></g>\n'
-            + "".join(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="6"/>' for x, y in SHOTS))
+            + "".join(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="7"/>' for x, y in SHOTS))
 def mark(name, col):
     if name == "rangefoundry": return cog(col) + "\n" + case_head()
     if name == "feeder": return cog(col) + "\n" + cases(col)
