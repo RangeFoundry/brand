@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.2.0](https://github.com/RangeFoundry/brand/compare/v3.1.0...v3.2.0) (2026-12-22)
+
+
+### Features
+
+* arrange the Shotbook shots around the bullseye ([#31](https://github.com/RangeFoundry/brand/issues/31)) ([cdadd1a](https://github.com/RangeFoundry/brand/commit/cdadd1a570ed2e4d84063a0e5421ceaba6956b34))
+
+
+### Bug fixes
+
+* **generate:** fail without Fira Sans, run reuse lint in CI and name Podman ([#30](https://github.com/RangeFoundry/brand/issues/30)) ([455c25a](https://github.com/RangeFoundry/brand/commit/455c25a5b0673d0d5565e2a5ee40654eceda37b5))
+
 ## [3.1.0](https://github.com/RangeFoundry/brand/compare/v3.0.0...v3.1.0) (2026-12-21)
 
 
