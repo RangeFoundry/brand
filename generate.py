@@ -92,9 +92,9 @@ KERN = {"Au": -0.07, "Le": -0.03, "ev": -0.015}      # em, pairs that sit loose 
 def load_font(weight, weight_class):
     from fontTools.ttLib import TTFont
     path = subprocess.run(["fc-match", "-f", "%{file}", f"{FONT}:{weight}"], capture_output=True, text=True, check=True).stdout
-    font = TTFont(path) if FONT.lower().replace(" ", "") in path.lower().replace(" ", "") else None
+    font = TTFont(path) if path else None
     # fontconfig answers a missing weight with another weight of the family
-    if not font or font["OS/2"].usWeightClass != weight_class: sys.exit(f"error: {FONT} {weight} not installed, fontconfig gave {path!r}; run generate.py in the dev container (.devcontainer/)")
+    if not font or font["name"].getBestFamilyName() != FONT or font["OS/2"].usWeightClass != weight_class: sys.exit(f"error: {FONT} {weight} not installed, fontconfig gave {path!r}; run generate.py in the dev container (.devcontainer/)")
     return font
 FONTS = {"regular": load_font("regular", 400), "bold": load_font("bold", 700)}   # loaded before the first file is written
 def text_path(text, weight, size, x, y):
