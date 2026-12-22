@@ -89,17 +89,19 @@ def icon(name, col="#000"):
 # wordmarks: lettering outlined from a font at build time, first word bold, second regular
 FONT = "Fira Sans"
 KERN = {"Au": -0.07, "Le": -0.03, "ev": -0.015}      # em, pairs that sit loose without the font's own kerning
-def load_font(weight):
+def load_font(weight, weight_class):
     from fontTools.ttLib import TTFont
     path = subprocess.run(["fc-match", "-f", "%{file}", f"{FONT}:{weight}"], capture_output=True, text=True, check=True).stdout
-    if FONT.lower().replace(" ", "") not in path.lower().replace(" ", ""): print(f"warning: {FONT} {weight} not installed, fontconfig gave {path}")
-    return TTFont(path)
-FONTS = {}
+    font = TTFont(path) if path else None
+    # fontconfig answers a missing weight with another weight of the family
+    if not font or font["name"].getBestFamilyName() != FONT or font["OS/2"].usWeightClass != weight_class: sys.exit(f"error: {FONT} {weight} not installed, fontconfig gave {path!r}; run generate.py in the dev container (.devcontainer/)")
+    return font
+FONTS = {"regular": load_font("regular", 400), "bold": load_font("bold", 700)}   # loaded before the first file is written
 def text_path(text, weight, size, x, y):
     """outlined text at baseline (x, y); returns (path d, advance)"""
     from fontTools.pens.svgPathPen import SVGPathPen
     from fontTools.pens.transformPen import TransformPen
-    f = FONTS.setdefault(weight, load_font(weight)); gs = f.getGlyphSet(); cmap = f.getBestCmap(); hm = f["hmtx"]
+    f = FONTS[weight]; gs = f.getGlyphSet(); cmap = f.getBestCmap(); hm = f["hmtx"]
     sc = size / f["head"].unitsPerEm; d, px = [], x
     for i, ch in enumerate(text):
         g = cmap[ord(ch)]
