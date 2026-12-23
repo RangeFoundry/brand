@@ -35,6 +35,8 @@ const contrastPairs = [
     ['warn-text', 'warn-fill'],
     ['danger', 'surface'],
     ['danger', 'surface-alt'],
+    ['success', 'surface'],
+    ['success', 'surface-alt'],
   ].map(([fg, bg]) => ({ foreground: `color.${fg}`, background: `color.${bg}` })),
   ...[
     ['control-line', 'surface'],

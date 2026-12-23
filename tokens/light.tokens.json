@@ -16,6 +16,9 @@
     "danger": {
       "$value": { "colorSpace": "oklch", "components": [0.5, 0.17, 32], "hex": "#af2d18" }
     },
+    "success": {
+      "$value": { "colorSpace": "srgb", "components": [0.149, 0.4745, 0.2157], "hex": "#267937" }
+    },
     "accent": {
       "$value": { "colorSpace": "srgb", "components": [0.098, 0.4431, 0.7608], "hex": "#1971c2" }
     },

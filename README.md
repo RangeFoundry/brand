@@ -43,6 +43,7 @@ Beside them, by hand:
 | `--ink` | text, headings and links |
 | `--muted` | secondary text |
 | `--danger` | errors and destructive actions, always with a word or icon |
+| `--success` | passed or done, always with a word or icon |
 | `--focus` | 2px focus outline |
 | `--accent` | primary buttons, active tab |
 | `--accent-hover` | hover; accent text on `--surface-alt` |
